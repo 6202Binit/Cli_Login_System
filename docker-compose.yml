@@ -1,0 +1,21 @@
+services:
+  cli-login-system:
+    build: .
+    image: cli-login-system:latest
+    container_name: cli-login-system
+    # An interactive CLI needs a real TTY attached, e.g.:
+    #   docker compose run --rm cli-login-system
+    stdin_open: true
+    tty: true
+    environment:
+      DB_PATH: /data/app.db
+      SESSION_TIMEOUT_MINUTES: "15"
+      MAX_FAILED_ATTEMPTS: "5"
+      LOCKOUT_DURATION_MINUTES: "5"
+      TOTP_ISSUER: "CLI-Login-System"
+    volumes:
+      # Named volume so SQLite data survives container recreation.
+      - sqlite-data:/data
+
+volumes:
+  sqlite-data:
